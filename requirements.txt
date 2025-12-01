@@ -1,0 +1,6 @@
+Flask
+pdf2docx
+pdfplumber
+pandas
+openpyxl
+PyMuPDF
