@@ -4,4 +4,6 @@ pdfplumber
 pandas
 openpyxl
 PyMuPDF
+python-pptx
+Pillow
 gunicorn

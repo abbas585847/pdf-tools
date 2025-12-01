@@ -1,97 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Tools – Convert PDF to Word & Excel</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            padding: 40px;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 40px;
-            color: #333;
-            margin-bottom: 20px;
-        }
-
-        .tool-box {
-            background: #fff;
-            padding: 25px;
-            margin: 20px auto;
-            width: 60%;
-            border-radius: 12px;
-            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .upload-label {
-            display: block;
-            font-size: 18px;
-            margin-bottom: 10px;
-            font-weight: bold;
-            color: #444;
-        }
-
-        input[type="file"] {
-            margin: 10px 0;
-            font-size: 16px;
-        }
-
-        .btn {
-            background: #007bff;
-            border: none;
-            color: white;
-            padding: 12px 35px;
-            font-size: 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .btn:hover {
-            background: #0056b3;
-        }
-
-        footer {
-            margin-top: 50px;
-            font-size: 14px;
-            color: #777;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Tools – Convert PDF to Word, Excel & PPTX</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; padding:40px; text-align:center; }
+h1 { font-size: 40px; color:#333; margin-bottom:20px; }
+.tool-box { background:#fff; padding:25px; margin:20px auto; width:60%; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.upload-label { display:block; font-size:18px; margin-bottom:10px; font-weight:bold; color:#444;}
+input[type="file"] { margin:10px 0; font-size:16px; }
+.btn { background:#007bff; border:none; color:white; padding:12px 35px; font-size:18px; border-radius:6px; cursor:pointer; margin-top:10px;}
+.btn:hover { background:#0056b3;}
+footer { margin-top:50px; font-size:14px; color:#777;}
+</style>
 </head>
-
 <body>
+<h1>PDF Tools</h1>
+<p>Convert your PDF files easily — like ILovePDF.</p>
 
-    <h1>PDF Tools</h1>
-    <p>Convert your PDF files easily — just like ILovePDF.</p>
+<!-- PDF TO WORD -->
+<div class="tool-box">
+<form action="/pdf-to-word" method="POST" enctype="multipart/form-data">
+<label class="upload-label">Convert PDF to Word (DOCX)</label>
+<input type="file" name="pdf" accept="application/pdf" required><br>
+<button class="btn" type="submit">Convert PDF → Word</button>
+</form>
+</div>
 
-    <!-- PDF TO WORD -->
-    <div class="tool-box">
-        <form action="/pdf-to-word" method="POST" enctype="multipart/form-data">
-            <label class="upload-label">Convert PDF to Word (DOCX)</label>
-            <input type="file" name="pdf" accept="application/pdf" required>
-            <br>
-            <button class="btn" type="submit">Convert PDF → Word</button>
-        </form>
-    </div>
+<!-- PDF TO EXCEL -->
+<div class="tool-box">
+<form action="/pdf-to-excel" method="POST" enctype="multipart/form-data">
+<label class="upload-label">Convert PDF to Excel (XLSX)</label>
+<input type="file" name="pdf" accept="application/pdf" required><br>
+<button class="btn" type="submit">Convert PDF → Excel</button>
+</form>
+</div>
 
-    <!-- PDF TO EXCEL -->
-    <div class="tool-box">
-        <form action="/pdf-to-excel" method="POST" enctype="multipart/form-data">
-            <label class="upload-label">Convert PDF to Excel (XLSX)</label>
-            <input type="file" name="pdf" accept="application/pdf" required>
-            <br>
-            <button class="btn" type="submit">Convert PDF → Excel</button>
-        </form>
-    </div>
+<!-- PDF TO PPTX -->
+<div class="tool-box">
+<form action="/pdf-to-pptx" method="POST" enctype="multipart/form-data">
+<label class="upload-label">Convert PDF to PowerPoint (PPTX)</label>
+<input type="file" name="pdf" accept="application/pdf" required><br>
+<button class="btn" type="submit">Convert PDF → PPTX</button>
+</form>
+</div>
 
-    <footer>
-        © 2025 PDF Tools • Made with Flask
-    </footer>
-
+<footer>© 2025 PDF Tools • Made with Flask</footer>
 </body>
 </html>
