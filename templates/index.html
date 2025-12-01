@@ -3,502 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Tools | Modern Converter</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>PDF Tools – Convert PDF to Word & Excel</title>
+
     <style>
-        :root {
-            --primary: #4361ee;
-            --primary-dark: #3a56d4;
-            --secondary: #7209b7;
-            --accent: #f72585;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --gray: #6c757d;
-            --card-bg: #ffffff;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            --radius: 16px;
-            --transition: all 0.3s ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f5f7ff 0%, #f0f4ff 100%);
-            color: var(--dark);
-            min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        header {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
             text-align: center;
-            margin-bottom: 50px;
-            width: 100%;
         }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-        
-        .logo-icon {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            box-shadow: var(--shadow);
-        }
-        
+
         h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 10px;
+            font-size: 40px;
+            color: #333;
+            margin-bottom: 20px;
         }
-        
-        .subtitle {
-            font-size: 1.1rem;
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto 30px;
-            line-height: 1.6;
-        }
-        
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
-        }
-        
-        .tool-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 40px 30px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        .tool-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-        }
-        
-        .tool-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 25px;
-            color: var(--primary);
-            font-size: 32px;
-        }
-        
-        .tool-card:nth-child(2) .tool-icon {
-            background: linear-gradient(135deg, #d1fae5 0%, #dcfce7 100%);
-            color: #10b981;
-        }
-        
-        .tool-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--dark);
-        }
-        
-        .tool-description {
-            color: var(--gray);
-            line-height: 1.6;
-            margin-bottom: 30px;
-            font-size: 0.95rem;
-        }
-        
-        .file-input-container {
-            width: 100%;
-            margin-bottom: 25px;
-        }
-        
-        .file-input-wrapper {
-            position: relative;
-            width: 100%;
-        }
-        
-        .file-input {
-            width: 100%;
-            padding: 18px 20px;
-            border: 2px dashed #d1d5db;
+
+        .tool-box {
+            background: #fff;
+            padding: 25px;
+            margin: 20px auto;
+            width: 60%;
             border-radius: 12px;
-            background-color: #f9fafb;
-            font-size: 16px;
-            color: var(--gray);
-            cursor: pointer;
-            transition: var(--transition);
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
         }
-        
-        .file-input:hover {
-            border-color: var(--primary);
-            background-color: #f0f4ff;
-        }
-        
-        .file-input::file-selector-button {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            margin-right: 15px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-        
-        .file-input::file-selector-button:hover {
-            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
-        }
-        
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 18px 25px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: var(--transition);
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
-            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
-            transform: translateY(-2px);
-        }
-        
-        .btn-secondary {
-            background: linear-gradient(135deg, #10b981, #0ea271);
-            color: white;
-            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
-        }
-        
-        .btn-secondary:hover {
-            background: linear-gradient(135deg, #0ea271, #0d9666);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
-            transform: translateY(-2px);
-        }
-        
-        .btn i {
-            font-size: 1.2rem;
-        }
-        
-        .features {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 60px;
-            margin-bottom: 40px;
-        }
-        
-        .feature {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            width: 280px;
-        }
-        
-        .feature-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 20px;
-        }
-        
-        .feature-text h3 {
-            font-size: 1rem;
-            margin-bottom: 5px;
-            color: var(--dark);
-        }
-        
-        .feature-text p {
-            font-size: 0.85rem;
-            color: var(--gray);
-        }
-        
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            color: var(--gray);
-            font-size: 0.9rem;
-            padding-top: 20px;
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
-            width: 100%;
-        }
-        
-        .file-preview {
-            width: 100%;
-            margin-top: 15px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-            display: none;
-        }
-        
-        .file-preview.show {
+
+        .upload-label {
             display: block;
-            animation: fadeIn 0.3s ease;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #444;
         }
-        
-        .file-preview i {
-            color: var(--primary);
-            margin-right: 10px;
+
+        input[type="file"] {
+            margin: 10px 0;
+            font-size: 16px;
         }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .btn {
+            background: #007bff;
+            border: none;
+            color: white;
+            padding: 12px 35px;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
         }
-        
-        @media (max-width: 768px) {
-            .tools-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            h1 {
-                font-size: 2.2rem;
-            }
-            
-            .tool-card {
-                padding: 30px 20px;
-            }
-            
-            .features {
-                flex-direction: column;
-                align-items: center;
-            }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #777;
         }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-file-pdf"></i>
-                </div>
-                <h1>PDF Tools</h1>
-            </div>
-            <p class="subtitle">Convert your PDF documents to editable formats with our fast, secure, and easy-to-use online tools. No registration required.</p>
-        </header>
-        
-        <div class="tools-grid">
-            <!-- PDF to Word Converter -->
-            <div class="tool-card">
-                <div class="tool-icon">
-                    <i class="fas fa-file-word"></i>
-                </div>
-                <h2 class="tool-title">PDF to Word</h2>
-                <p class="tool-description">Convert your PDF documents to fully editable Microsoft Word files while preserving formatting, images, and layout.</p>
-                
-                <form action="/pdf-to-word" method="POST" enctype="multipart/form-data" class="tool-form">
-                    <div class="file-input-container">
-                        <div class="file-input-wrapper">
-                            <input type="file" name="pdf" id="pdf-to-word-input" class="file-input" accept=".pdf" required>
-                        </div>
-                        <div class="file-preview" id="word-file-preview"></div>
-                    </div>
-                    <button class="btn btn-primary" type="submit">
-                        <i class="fas fa-sync-alt"></i> Convert PDF to Word
-                    </button>
-                </form>
-            </div>
-            
-            <!-- PDF to Excel Converter -->
-            <div class="tool-card">
-                <div class="tool-icon">
-                    <i class="fas fa-file-excel"></i>
-                </div>
-                <h2 class="tool-title">PDF to Excel</h2>
-                <p class="tool-description">Extract tables and data from PDF documents into editable Excel spreadsheets with accurate cell formatting.</p>
-                
-                <form action="/pdf-to-excel" method="POST" enctype="multipart/form-data" class="tool-form">
-                    <div class="file-input-container">
-                        <div class="file-input-wrapper">
-                            <input type="file" name="pdf" id="pdf-to-excel-input" class="file-input" accept=".pdf" required>
-                        </div>
-                        <div class="file-preview" id="excel-file-preview"></div>
-                    </div>
-                    <button class="btn btn-secondary" type="submit">
-                        <i class="fas fa-sync-alt"></i> Convert PDF to Excel
-                    </button>
-                </form>
-            </div>
-        </div>
-        
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <div class="feature-text">
-                    <h3>Secure Processing</h3>
-                    <p>Your files are processed securely and deleted automatically after conversion.</p>
-                </div>
-            </div>
-            
-            <div class="feature">
-                <div class="feature-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <div class="feature-text">
-                    <h3>Fast Conversion</h3>
-                    <p>Convert your documents in seconds with our optimized processing engine.</p>
-                </div>
-            </div>
-            
-            <div class="feature">
-                <div class="feature-icon">
-                    <i class="fas fa-laptop"></i>
-                </div>
-                <div class="feature-text">
-                    <h3>No Installation</h3>
-                    <p>Use directly in your browser - no software download or installation needed.</p>
-                </div>
-            </div>
-        </div>
-        
-        <footer>
-            <p>© 2023 PDF Tools. All rights reserved. | Supports PDF files up to 50MB.</p>
-        </footer>
+
+    <h1>PDF Tools</h1>
+    <p>Convert your PDF files easily — just like ILovePDF.</p>
+
+    <!-- PDF TO WORD -->
+    <div class="tool-box">
+        <form action="/pdf-to-word" method="POST" enctype="multipart/form-data">
+            <label class="upload-label">Convert PDF to Word (DOCX)</label>
+            <input type="file" name="pdf" accept="application/pdf" required>
+            <br>
+            <button class="btn" type="submit">Convert PDF → Word</button>
+        </form>
     </div>
 
-    <script>
-        // File input preview functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const wordInput = document.getElementById('pdf-to-word-input');
-            const excelInput = document.getElementById('pdf-to-excel-input');
-            const wordPreview = document.getElementById('word-file-preview');
-            const excelPreview = document.getElementById('excel-file-preview');
-            
-            // Handle PDF to Word file selection
-            wordInput.addEventListener('change', function() {
-                if (this.files.length > 0) {
-                    const file = this.files[0];
-                    const fileSize = (file.size / (1024*1024)).toFixed(2);
-                    wordPreview.innerHTML = `<i class="fas fa-file-pdf"></i> Selected: <strong>${file.name}</strong> (${fileSize} MB)`;
-                    wordPreview.classList.add('show');
-                } else {
-                    wordPreview.classList.remove('show');
-                }
-            });
-            
-            // Handle PDF to Excel file selection
-            excelInput.addEventListener('change', function() {
-                if (this.files.length > 0) {
-                    const file = this.files[0];
-                    const fileSize = (file.size / (1024*1024)).toFixed(2);
-                    excelPreview.innerHTML = `<i class="fas fa-file-pdf"></i> Selected: <strong>${file.name}</strong> (${fileSize} MB)`;
-                    excelPreview.classList.add('show');
-                } else {
-                    excelPreview.classList.remove('show');
-                }
-            });
-            
-            // Form submission simulation (for demo purposes)
-            const forms = document.querySelectorAll('.tool-form');
-            forms.forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    // In a real application, this would submit to the server
-                    // For demo, we'll just show an alert
-                    e.preventDefault();
-                    
-                    const fileInput = this.querySelector('input[type="file"]');
-                    if (fileInput.files.length === 0) {
-                        alert('Please select a PDF file first.');
-                        return;
-                    }
-                    
-                    const fileName = fileInput.files[0].name;
-                    const toolName = this.querySelector('.tool-title').textContent;
-                    
-                    // Show loading state
-                    const submitButton = this.querySelector('button[type="submit"]');
-                    const originalText = submitButton.innerHTML;
-                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-                    submitButton.disabled = true;
-                    
-                    // Simulate conversion process
-                    setTimeout(() => {
-                        alert(`Success! Your PDF "${fileName}" has been converted using ${toolName}. In a real application, the file would now download.`);
-                        submitButton.innerHTML = originalText;
-                        submitButton.disabled = false;
-                        
-                        // Reset file inputs for demo
-                        fileInput.value = '';
-                        const previewDiv = fileInput.id === 'pdf-to-word-input' ? wordPreview : excelPreview;
-                        previewDiv.classList.remove('show');
-                    }, 1500);
-                });
-            });
-        });
-    </script>
+    <!-- PDF TO EXCEL -->
+    <div class="tool-box">
+        <form action="/pdf-to-excel" method="POST" enctype="multipart/form-data">
+            <label class="upload-label">Convert PDF to Excel (XLSX)</label>
+            <input type="file" name="pdf" accept="application/pdf" required>
+            <br>
+            <button class="btn" type="submit">Convert PDF → Excel</button>
+        </form>
+    </div>
+
+    <footer>
+        © 2025 PDF Tools • Made with Flask
+    </footer>
+
 </body>
 </html>
